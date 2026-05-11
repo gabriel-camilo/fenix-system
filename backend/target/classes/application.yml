@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: fenix-system
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/fenix_db?useSSL=false&serverTimezone=America/Sao_Paulo&allowPublicKeyRetrieval=true
+    username: root
+    password: admin123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  # Garante que datas LocalDateTime sejam serializadas em ISO-8601
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: 8080
+
+# Segredo JWT — em produção, substituir por variável de ambiente
+fenix:
+  jwt:
+    secret: "fenix-system-jwt-secret-key-change-in-production-32chars"
+    expiration-ms: 86400000 # 24 horas
